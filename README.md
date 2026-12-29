@@ -1,10 +1,10 @@
 # 会停，会绕，也会安全到达 · ROS 2 + Gazebo + MPC
 
-面向自动驾驶小车的作品集 Demo：**用真实 Gazebo + ROS 2 实验数据，回放一次完整的四段障碍绕行任务。** 不是只有“沿着一条线走”，而是把安全接近、停车确认、低速绕行、终点到达与执行保护做成可验证闭环。
+面向自动驾驶小车的开源仿真与控制项目：**用真实 Gazebo + ROS 2 实验数据，回放一次完整的四段障碍绕行任务。** 项目把安全接近、停车确认、低速绕行、终点到达与执行保护做成可验证闭环。
 
-[![Demo preview](docs/preview.png)](https://sinopalamedes.github.io/01-ros2-gazebo-mpc-showcase/)
+[![交互预览](docs/preview.png)](https://sinopalamedes.github.io/ros2-gazebo-mpc/)
 
-**在线交互演示：** <https://sinopalamedes.github.io/01-ros2-gazebo-mpc-showcase/>
+**在线交互回放：** <https://sinopalamedes.github.io/ros2-gazebo-mpc/>
 
 打开即可播放、暂停、拖动时间轴、跳转四个动作阶段，查看参考路径、实际轨迹、已知障碍、速度跟随、横向误差、转向指令，以及同轮真实控制台录屏。
 
@@ -12,16 +12,16 @@
 
 项目 01 是自动驾驶小车的 **ROS 2 + Gazebo + Nav2 + MPC** 工程。当前已验证主线是 ROS 2 Jazzy + Gazebo Sim 8.15 的受控执行基线；Nav2 整链与 MPC 的 `nav2_core` 适配仍为下一阶段。
 
-本 Demo 展示其中证据最完整的一次真实障碍决策闭环：
+本仓库展示其中证据最完整的一次真实障碍决策闭环：
 
 - 已知静态 0.6 m 箱体、LIMO 近似阿克曼小车、A* / Hybrid A*、有限候选 MPC；
 - 系统先接近障碍前的安全停车点，再读取同实例真实 LiDAR，确认后选择可行绕行；
 - 任务拆成四段独立动作，每段完成后才核验检查点，再进入下一段；
 - 全过程记录 P1 控制遥测、观测反馈、动作身份、终态与清理结果。
 
-> **演示形态说明**：受 300 MB 附件限制，本 Demo 不携带 ROS/Gazebo 运行时，也不是实时仿真；它运行的是**真实实验数据的离线交互回放**。页面还包含同轮真实控制台连续录屏，源码与测试在 `source/`。
+> **仓库形态说明**：ROS/Gazebo 运行时与大型原始运行目录不直接纳入版本库；页面运行的是**真实实验数据的离线交互回放**，并包含同轮真实控制台连续录屏，源码与测试在 `source/`。
 
-## Demo 里有什么
+## 交互回放能做什么
 
 - 四段任务跳转：安全接近 → 低速绕行 → 回归道路 → 终点到达；
 - 俯视轨迹：路廊、四段参考路径、实测轨迹、已知静态障碍、四个检查点与车辆朝向；
@@ -55,14 +55,14 @@
 
 这里的 `failed` 是“没到达原目标”，不是软件崩溃；后三种主动停车/取消属于预期安全行为。
 
-## 作品描述（可用于投递）
+## 项目概述
 
 > 项目 01：面向自动驾驶小车的 ROS 2 + Gazebo + MPC 导航控制平台。基于 LIMO 阿克曼小车和真实传感器反馈，实现分层车辆执行、有限候选 MPC 与 Stanley 路径跟踪、独立执行保护、任务取消/超时停车和可追溯实验证据。已在真实 Gazebo 中完成九场景三轮 27/27 稳定性验收，以及“安全接近—停车确认—低速绕行—回归道路—终点到达”的四段障碍决策闭环；本次运行横向跟踪 RMS 1.66 cm、最大横向偏差 2.70 cm、最大控制往返 41.9 ms，并保留保守停车、封堵停车、运行取消等安全终态。下一阶段将接入 Nav2 规划/定位整链与 `nav2_core` 控制器适配。当前成果为仿真验证。
 
 ## 仓库结构
 
 ```text
-docs/                     # GitHub Pages 交互 Demo（离线也可直接打开 docs/index.html）
+docs/                     # GitHub Pages 交互回放（离线也可直接打开 docs/index.html）
   index.html
   assets/app.css
   assets/app.js
@@ -95,8 +95,7 @@ README.md
 
 ## 边界与未验证
 
-- 此 Demo 的障碍是**已知静态场景**。LiDAR 在安全停车点确认真实回波与距离，不是连续未知障碍感知、动态避障或任意地图的自主探索。
+- 回放所用场景的障碍是**已知静态场景**。LiDAR 在安全停车点确认真实回波与距离，不是连续未知障碍感知、动态避障或任意地图的自主探索。
 - 已有 MPC/Stanley 与项目内规划代码是 ROS 2/Gazebo 基线；**Nav2 整链未接入**，不能把本页描述为 Nav2 已完成。
 - 实车部署未验收；复杂交通、动态道路与通用障碍没有验证。
 - 源码快照不包含 `.venv`、ROS/Gazebo 运行时、原始完整 reports/runs、大体积媒体与第三方上游副本；项目 01 的上游依赖包括 [ROS 2](https://docs.ros.org/)、[Gazebo](https://gazebosim.org/)、[ros_gz](https://github.com/gazebosim/ros_gz)、[Nav2](https://github.com/ros-navigation/navigation2) 与 AgileX LIMO 来源。
-
