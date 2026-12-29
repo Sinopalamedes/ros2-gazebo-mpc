@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="description" content="ROS 2 + Gazebo + MPC 自动驾驶小车的真实障碍绕行与安全执行交互回放。">
+  <title>会停，会绕，也会安全到达 · ROS 2 + Gazebo + MPC</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="brand-mark">M</span>
+      <span class="brand-copy">
+        <strong>MOTION CONTROL LAB</strong>
+        <small>PORTFOLIO · 2026</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="live-pip"></span>
+      <span>真实 Gazebo 回放</span>
+      <i></i>
+      <span>ROS 2 Jazzy</span>
+      <span class="chip-outline">离线可用</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker"><span>PROJECT 01</span> · ROS 2 / GAZEBO / MPC</p>
+        <h1>会停，会绕，<span>也会安全到达。</span></h1>
+        <p class="lede">
+          基于真实 Gazebo＋ROS 2 的四段受控实验：安全接近、停车确认、低速绕行、回到终点。
+          每一步都有独立动作身份、轨迹跟踪、执行保护和终态核验。
+        </p>
+        <div class="hero-tags">
+          <span>ROS 2 Jazzy</span><span>Gazebo Sim 8.15</span><span>Python MPC</span><span>LiDAR · 停车点确认</span><span>Nav2 · 规划中</span>
+        </div>
+      </div>
+      <aside class="run-card" aria-label="实验状态">
+        <div class="run-card-glow"></div>
+        <p class="micro-label">RUN STATUS</p>
+        <p class="run-status"><span class="status-tick">✓</span> GOAL_VERIFIED</p>
+        <dl>
+          <div><dt>场景</dt><dd>karlsruhe-road-obstacle</dd></div>
+          <div><dt>策略</dt><dd>static_detour</dd></div>
+          <div><dt>动作进度</dt><dd class="good">4 / 4 已核验</dd></div>
+          <div><dt>停车核验</dt><dd class="good">PASSED</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="stage-rail" aria-label="四个动作阶段，点击跳转">
+      <button class="stage-btn" data-stage="1" type="button" style="--stage-color:#5be8c1">
+        <span class="step-num">01</span>
+        <span><strong>安全接近</strong><small>9.5 s · 0.35 m/s</small></span>
+      </button>
+      <button class="stage-btn" data-stage="2" type="button" style="--stage-color:#58c9ff">
+        <span class="step-num">02</span>
+        <span><strong>低速绕行</strong><small>62.0 s · ≈0.05 m/s</small></span>
+      </button>
+      <button class="stage-btn" data-stage="3" type="button" style="--stage-color:#f4c866">
+        <span class="step-num">03</span>
+        <span><strong>回归道路</strong><small>20.6 s · 0.35 m/s</small></span>
+      </button>
+      <button class="stage-btn" data-stage="4" type="button" style="--stage-color:#ff9f6b">
+        <span class="step-num">04</span>
+        <span><strong>终点到达</strong><small>18.1 s · 0.35 m/s</small></span>
+      </button>
+    </section>
+
+    <section class="metrics" aria-label="核心指标">
+      <article class="metric-card">
+        <div class="metric-head"><span>横向跟踪 RMS</span><em>cm</em></div>
+        <div class="metric-value"><strong id="metricRms">–</strong><span class="delta good">实测</span></div>
+        <div class="metric-track"><span id="barRms" style="width:100%"></span></div>
+        <p>1,102 个有效跟踪样本，P1 控制报告口径</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><span>最大横向偏差</span><em>cm</em></div>
+        <div class="metric-value"><strong id="metricMax">–</strong><span class="delta good">达标</span></div>
+        <div class="metric-track"><span id="barMax" style="width:67%"></span></div>
+        <p>四段全程峰值，在固定 10 cm 上限内</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><span>最大控制往返</span><em>ms</em></div>
+        <div class="metric-value"><strong id="metricRound">–</strong><span class="delta good">预算内</span></div>
+        <div class="metric-track"><span id="barRound" style="width:52%"></span></div>
+        <p>控制预算 80 ms，超期命令不会放行</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><span>最大求解耗时</span><em>ms</em></div>
+        <div class="metric-value"><strong id="metricSolve">–</strong><span class="delta good">实测</span></div>
+        <div class="metric-track"><span id="barSolve" style="width:35%"></span></div>
+        <p>单次 MPC 求解最大耗时，含全部四段</p>
+      </article>
+    </section>
+
+    <section class="panel playback-panel" aria-label="回放时间轴">
+      <button class="icon-btn play-btn" id="playBtn" type="button" aria-label="播放或暂停">
+        <span id="playIcon">▶</span>
+      </button>
+      <button class="icon-btn" id="restartBtn" type="button" aria-label="从头播放" title="从头播放">↺</button>
+      <div class="timeline-wrap">
+        <div class="timeline-labels"><span id="timeCurrent">00.0 s</span><span id="timeTotal">/ 123.5 s</span></div>
+        <input id="timeline" type="range" min="0" max="1000" value="0" step="1" aria-label="回放进度">
+      </div>
+      <button class="speed-btn" id="speedBtn" type="button" aria-label="切换回放速度" title="切换回放速度">4×</button>
+    </section>
+
+    <section class="workspace">
+      <div class="visual-col">
+        <article class="panel map-panel">
+          <header class="panel-head">
+            <div>
+              <p class="micro-label">MISSION REPLAY</p>
+              <h2>四段任务 · 轨迹与障碍俯视图</h2>
+            </div>
+            <div class="legend">
+              <span><i class="lg ref"></i>参考路径</span>
+              <span><i class="lg actual"></i>实测轨迹</span>
+              <span><i class="lg ghost"></i>已知静态障碍 · 0.6 m</span>
+            </div>
+          </header>
+          <div class="map-wrap">
+            <canvas id="mapCanvas" aria-label="四段任务参考路径、实测轨迹与障碍物俯视图"></canvas>
+            <div class="map-chip" id="mapPhase">当前阶段 · 待命准备</div>
+            <div class="map-chip" style="left:auto;right:13px" id="mapFooter">P1 轨迹 · 10 Hz 控制采样</div>
+          </div>
+          <p class="panel-footnote">
+            路廊、参考路径与障碍物来自同源已知场景；不是在线感知建图。车辆位置为 Gazebo / ROS 实际里程计反馈。
+          </p>
+        </article>
+
+        <article class="panel video-panel">
+          <header class="panel-head">
+            <div>
+              <p class="micro-label">ORIGINAL RUN</p>
+              <h2>同轮完整运行 · 真实控制台录屏</h2>
+            </div>
+            <div class="video-meta">
+              <span class="frame-chip">真实点击 · 准备 · 下发 · 终态</span>
+              <span class="frame-chip dim">连续录制</span>
+            </div>
+          </header>
+          <div class="video-wrap">
+            <video controls preload="metadata" poster="media/console-final.png" playsinline>
+              <source src="media/console-demo.mp4" type="video/mp4">
+              当前浏览器不支持内嵌视频；可打开 <a href="media/console-demo.mp4">console-demo.mp4</a>。
+            </video>
+          </div>
+          <p class="panel-footnote">
+            原始连续录屏作为真实过程补充；上方时间轴是从 P1 轨迹构建的交互回放。录屏中页面显示的是 P2 控制台，不是本作品集页面。
+          </p>
+        </article>
+      </div>
+
+      <aside class="side-col">
+        <article class="panel telemetry-panel">
+          <header class="panel-head">
+            <div>
+              <p class="micro-label">LIVE TELEMETRY</p>
+              <h2>控制遥测</h2>
+            </div>
+            <span class="running-chip" id="playState"><i></i> 回放中</span>
+          </header>
+
+          <div class="phase-banner">
+            <span class="phase-number" id="phaseNumber">--</span>
+            <div class="phase-copy"><strong id="phaseName">任务准备</strong><small id="phaseDesc">等待第一个受控动作下发</small></div>
+          </div>
+
+          <div class="live-primary">
+            <div class="speed-main">
+              <p class="micro-label">VEHICLE SPEED</p>
+              <div><strong id="liveSpeed">0.00</strong><span>m/s</span></div>
+              <p>目标 <b id="liveTarget">0.00</b> m/s</p>
+            </div>
+            <div class="speed-ring" id="speedRing" aria-hidden="true">
+              <div><strong id="ringSpeed">0.00</strong><small>m/s</small></div>
+            </div>
+          </div>
+          <div class="live-grid">
+            <div class="live-cell"><span>横向偏差</span><strong><b id="liveErr">—</b><small>cm</small></strong></div>
+            <div class="live-cell"><span>转向指令</span><strong><b id="liveSteer">0.0</b><small>deg</small></strong></div>
+            <div class="live-cell"><span>求解耗时</span><strong><b id="liveSolve">—</b><small>ms</small></strong></div>
+            <div class="live-cell"><span>控制往返</span><strong><b id="liveRound">—</b><small>ms</small></strong></div>
+          </div>
+          <div class="stage-progress">
+            <div><span>当前阶段进度</span><b id="phaseProgressText">0%</b></div>
+            <div class="progress-track"><span id="phaseProgress"></span></div>
+          </div>
+        </article>
+
+        <article class="panel charts-panel">
+          <header class="panel-head">
+            <div>
+              <p class="micro-label">SIGNAL SCOPE</p>
+              <h2>关键信号曲线</h2>
+            </div>
+            <div class="chart-legend">
+              <span><i class="lg actual"></i>实测 / 指令</span>
+              <span><i class="lg ref"></i>目标</span>
+            </div>
+          </header>
+          <div class="chart-block">
+            <div class="chart-title"><span>速度跟踪</span><small>m/s</small></div>
+            <canvas id="chartSpeed" class="chart-canvas" aria-label="实测速度与目标速度曲线"></canvas>
+          </div>
+          <div class="chart-block">
+            <div class="chart-title"><span>横向跟踪误差</span><small>cm</small></div>
+            <canvas id="chartError" class="chart-canvas" aria-label="横向跟踪误差曲线"></canvas>
+          </div>
+          <div class="chart-block">
+            <div class="chart-title"><span>转向指令</span><small>deg</small></div>
+            <canvas id="chartSteer" class="chart-canvas" aria-label="转向指令曲线"></canvas>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <section class="compare-grid">
+      <article class="panel">
+        <header class="panel-head">
+          <div>
+            <p class="micro-label">DECISION SAFETY / 同轮验证的四种结局</p>
+            <h2>一个决策出口，四种安全结果</h2>
+          </div>
+          <span class="proof-chip">全部实测停稳</span>
+        </header>
+        <div class="outcome-grid">
+          <div class="outcome-card">
+            <div class="oc-label"><span>允许绕行</span><em>到达成功</em></div>
+            <div class="oc-code">completed / <span>GOAL_VERIFIED</span></div>
+            <p>四段完成，实测到达并停稳。本页回放的是这一条真实运行。</p>
+          </div>
+          <div class="outcome-card stop">
+            <div class="oc-label"><span>保守停车策略</span><em>预期安全终态</em></div>
+            <div class="oc-code">failed / <span>OBSTACLE_POLICY_STOP</span></div>
+            <p>未到达原终点，但主动停车并实测停稳；不能把失败改记成到达成功。</p>
+          </div>
+          <div class="outcome-card blocked">
+            <div class="oc-label"><span>全路封堵</span><em>预期安全终态</em></div>
+            <div class="oc-code">failed / <span>OBSTACLE_NO_VALID_DETOUR</span></div>
+            <p>找不到满足车身足迹的合法绕行，保持停车，不穿越障碍。</p>
+          </div>
+          <div class="outcome-card cancel">
+            <div class="oc-label"><span>安全接近中取消</span><em>预期安全终态</em></div>
+            <div class="oc-code">cancelled / <span>CANCELLED</span></div>
+            <p>取消后未续行绕行，核验车辆停稳与收尾。</p>
+          </div>
+        </div>
+        <p class="outcome-note"><b>口径提醒：</b>这里的 failed 指“未到达原目标”，不是软件崩溃；主动安全停车与取消属于预期终态。四种情况只在各自同轮验收配置下成立。</p>
+      </article>
+
+      <article class="panel insight-panel">
+        <p class="micro-label">WHY IT MATTERS</p>
+        <h2>不是“有路就走”，<br>而是每一段都可以被验证。</h2>
+        <p>
+          绕行不是一次简单避障：系统先在安全点停下，再按分段任务逐段规划、逐段执行。
+          每段都是独立动作，只有完成后才核验检查点并进入下一段。
+        </p>
+        <div class="insight-stats">
+          <div><strong id="insightSegments">4 / 4</strong><span>动作全部核验</span></div>
+          <div><strong id="insightReject">0</strong><span>被拒绝的观测样本</span></div>
+        </div>
+        <p class="caution">
+          <b>边界说明：</b>障碍是已知静态场景，LiDAR 在安全停车点确认真实回波；不宣称连续未知障碍感知、动态避障，Nav2 整链也仍是下一阶段目标。
+        </p>
+      </article>
+    </section>
+
+    <section class="strip">
+      <div class="strip-item"><span id="stripSamples">1,209</span><small>回放窗口控制样本 · 2.65–123.45 s</small></div>
+      <div class="strip-item"><span>4 / 4</span><small>分段动作成功并核验</small></div>
+      <div class="strip-item"><span id="stripCommands">2,001</span><small>保护器接受的控制命令</small></div>
+      <div class="strip-item"><span id="stripGoal">7.23 cm</span><small>到达并停稳的终点距离</small></div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>DATA SOURCE</strong>
+        <span>真实 Gazebo / ROS 2 运行记录 · P1 run <code id="runHash">–</code></span>
+      </div>
+      <p>
+        本页面是可交互的实验证据回放，不实时连接 Gazebo，也不执行控制算法。项目主线为 ROS 2＋Gazebo＋MPC；Nav2 整链与 MPC 的 nav2_core 适配尚在下一阶段。
+      </p>
+      <p class="footer-note">记录口径：控制时间 2.65–123.45 s，截取到第四段动作成功；P1 原始完整轨迹包含后续停车保持窗口。</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/demo-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

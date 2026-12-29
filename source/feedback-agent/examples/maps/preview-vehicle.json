@@ -1,0 +1,13 @@
+{
+  "schema_version": "p2-vehicle-geometry-0.1",
+  "profile_id": "reviewed-p1-urdf-envelope",
+  "revision": "1",
+  "frame_id": "world",
+  "reference_point": "rear_axle",
+  "front_m": 1.21,
+  "rear_m": 0.21,
+  "half_width_m": 0.61,
+  "tracking_margin_m": 0.25,
+  "minimum_turning_radius_m": 2.5,
+  "source": "vehicle-execution/description/vehicle.urdf; conservative wheel swept envelope; mathematical config; not deployed Gazebo verification"
+}

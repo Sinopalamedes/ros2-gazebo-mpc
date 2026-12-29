@@ -1,0 +1,20 @@
+{
+  "position_weight": 20.0,
+  "heading_weight": 3.0,
+  "speed_scheduling": 1,
+  "high_speed_position_weight": 28.0,
+  "high_speed_heading_weight": 1.5,
+  "schedule_start_speed_mps": 0.3,
+  "schedule_end_speed_mps": 0.6,
+  "speed_weight": 2.0,
+  "acceleration_weight": 0.1,
+  "steering_weight": 0.2,
+  "steering_change_weight": 1.0,
+  "terminal_multiplier": 4.0,
+  "reference_deceleration_ratio": 0.5,
+  "stopping_margin_m": 0.1,
+  "feedback_delay_margin_s": 0.15,
+  "solver_time_limit_s": 0.04,
+  "constraint_tolerance": 0.0005,
+  "max_iterations": 4000
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Optional task speed through Python baseline, fixed straight/arc/straight development regression; no default promotion",
+  "cases": [
+    {"name": "straight_0.3", "kind": "straight", "desired_speed_mps": 0.3},
+    {"name": "straight_0.6", "kind": "straight", "desired_speed_mps": 0.6},
+    {"name": "straight_1.5", "kind": "straight", "desired_speed_mps": 1.5},
+    {"name": "transition_left_0.5", "kind": "transition", "sign": 1, "desired_speed_mps": 0.5},
+    {"name": "transition_right_0.5", "kind": "transition", "sign": -1, "desired_speed_mps": 0.5},
+    {"name": "transition_left_0.8", "kind": "transition", "sign": 1, "desired_speed_mps": 0.8}
+  ],
+  "speed_window_station_m": [2, 8],
+  "transition_windows": {"before": [1, 2], "curve": [5, 7.5], "after": [10, 11]},
+  "gates": {
+    "window_min_samples": 10,
+    "window_rms_mps": 0.15,
+    "window_max_abs_mps": 0.2,
+    "nominal_lateral_rms_m": 0.06,
+    "nominal_lateral_max_m": 0.15,
+    "terminal_abs_error_m": 0.2,
+    "max_overshoot_m": 0.1,
+    "final_speed_mps": 0.05,
+    "round_trip_s": 0.08
+  }
+}

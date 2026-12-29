@@ -1,0 +1,20 @@
+{
+  "scope": "Explicit Python baseline arc_length candidate, not default promotion; communication and visual issues remain open",
+  "targets": ["A", "B", "C"],
+  "repetitions": 2,
+  "straight_length_m": 12,
+  "straight_spacings_m": [0.05, 0.2],
+  "speed_window_station_m": [2, 8],
+  "gates": {
+    "window_min_samples": 20,
+    "window_rms_mps": 0.15,
+    "window_max_abs_mps": 0.2,
+    "nominal_lateral_rms_m": 0.06,
+    "nominal_lateral_max_m": 0.15,
+    "terminal_abs_error_m": 0.2,
+    "max_overshoot_m": 0.1,
+    "final_speed_mps": 0.05,
+    "round_trip_s": 0.08
+  },
+  "fault_cases": ["cancel", "timeout", "blocked", "no_progress", "invalid_observation", "solver_failed"]
+}

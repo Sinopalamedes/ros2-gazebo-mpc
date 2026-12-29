@@ -1,0 +1,26 @@
+{
+  "scope": "Explicit Python curvature-aware arc reference, fixed regression; default unchanged, not full vehicle acceptance",
+  "targets": ["A", "B", "C"],
+  "repetitions": 2,
+  "straight_length_m": 12,
+  "straight_spacings_m": [0.05, 0.2],
+  "speed_window_station_m": [2, 8],
+  "normal_speed_window_station_m": [1, 3],
+  "curve_cases": [
+    {"name": "right_radius3", "radius_m": 3, "sign": -1, "samples": 48},
+    {"name": "left_radius4.5", "radius_m": 4.5, "sign": 1, "samples": 60},
+    {"name": "right_radius2.5", "radius_m": 2.5, "sign": -1, "samples": 50}
+  ],
+  "gates": {
+    "window_min_samples": 15,
+    "window_rms_mps": 0.15,
+    "window_max_abs_mps": 0.2,
+    "nominal_lateral_rms_m": 0.06,
+    "nominal_lateral_max_m": 0.15,
+    "terminal_abs_error_m": 0.2,
+    "max_overshoot_m": 0.1,
+    "final_speed_mps": 0.05,
+    "round_trip_s": 0.08
+  },
+  "fault_cases": ["cancel", "timeout", "blocked", "no_progress", "invalid_observation", "solver_failed"]
+}

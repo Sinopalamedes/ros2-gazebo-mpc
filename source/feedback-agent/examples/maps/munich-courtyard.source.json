@@ -1,0 +1,16 @@
+{
+  "url": "https://api.openstreetmap.org/api/0.6/map?bbox=11.541,48.142,11.542,48.143",
+  "bbox": [
+    11.541,
+    48.142,
+    11.542,
+    48.143
+  ],
+  "retrieved_at": "2026-10-28T17:13:41.139829+00:00",
+  "sha256": "36c9c7cb853575a3de3c81aa480f6f3ef9f65f27ac98cc292bbd79b275f3a4db",
+  "bytes": 841322,
+  "attribution": "OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "scope": "real road topology; not HD map, live obstacles or execution permission"
+}

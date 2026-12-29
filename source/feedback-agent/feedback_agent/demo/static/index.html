@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>P2 任务执行台 · MVP</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div class="brand"><span class="brand-mark">P2</span><div><h1>任务执行台</h1><p>目标 → 执行 → 反馈 → 核验</p></div></div>
+      <div class="header-right"><span class="tag">MVP / 规则基线</span><span id="connection" class="connection">连接中</span></div>
+    </header>
+
+    <section class="notice"><span class="notice-dot"></span><span>本地数学演示，不是实车或 ROS。当前使用规则策略，未接入 RL / LLM；轨迹来自执行端反馈。</span></section>
+
+    <div class="layout">
+      <aside class="panel controls">
+        <div class="section-label">MISSION SETUP <span>01</span></div>
+        <h2>安排一次任务</h2><p class="muted intro">选择目标和场景，观察 P2 如何根据 P1 的结果推进任务。</p>
+        <label for="task">访问目标</label>
+        <select id="task"><option value="前往A然后B">先到 A，再到 B</option><option value="前往A然后B然后C">依次访问 A、B、C</option><option value="前往A">只到 A</option></select>
+        <label for="scenario">运行场景</label>
+        <select id="scenario"><option value="normal">正常执行</option><option value="recoverable">无进展后停止</option><option value="unrecoverable">持续故障后停止</option><option value="stale">观测失效</option></select>
+        <p id="scenario-help" class="scenario-help">车辆依次到达目标并停稳，P2 核验后推进下一步。</p>
+        <button id="start" class="primary" disabled>开始演示 <span>→</span></button>
+        <button id="cancel" class="secondary" disabled>取消当前任务</button>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <div class="divider"></div>
+        <h3>这两层分别做什么？</h3>
+        <div class="role"><span class="role-label p2">P2</span><p>从当前状态规划路径，核验目标；依据执行事件推进或停止。</p></div>
+        <div class="role"><span class="role-label p1">P1</span><p>执行当前路径，计算速度和转向，报告到达、失败和停稳。</p></div>
+        <div class="scope"><strong>演示边界</strong><p>P1 模式逐目标搜索并校验路径，使用显式合成静态地图；当前目标为直线 A/B/C。执行失败停车，不自动重试或推断障碍。无动态避障。</p></div>
+      </aside>
+
+      <section class="workspace">
+        <div class="metrics">
+          <article class="metric"><span>任务状态</span><strong id="status">尚未运行</strong><small id="reason">准备好后点击开始</small></article>
+          <article class="metric"><span>高层决策</span><strong id="calls">0 <em>次</em></strong><small>状态轮询不计入</small></article>
+          <article class="metric"><span>恢复次数</span><strong id="recoveries">0 <em>/ 1</em></strong><small>P1 模式失败停止，不自动恢复</small></article>
+          <article class="metric"><span>墙钟耗时</span><strong id="elapsed">0.0 <em>s</em></strong><small id="sim-time">仿真时间 0.0 s</small></article>
+        </div>
+
+        <section class="panel map-panel">
+          <div class="panel-heading"><div><div class="section-label">EXECUTION VIEW <span>02</span></div><h2>执行现场</h2></div><span id="backend" class="tag">等待执行端</span></div>
+          <div class="map-meta"><span><i class="legend reference"></i>当前参考</span><span><i class="legend actual"></i>实际轨迹</span><span id="speedup">空旷直线路段</span></div>
+          <canvas id="map" aria-label="车辆位置、参考路径和实际轨迹" role="img"></canvas>
+          <div class="telemetry"><span>位置 <b id="position">0.00 m</b></span><span>速度 <b id="speed">0.00 m/s</b></span><span>P1 动作 <b id="action">空闲</b></span><span id="stop" class="stop neutral">停稳待核验</span></div>
+          <p id="state-health" class="muted">状态采集：等待任务；规划使用合成静态地图，无实时障碍感知。</p>
+        </section>
+
+        <section class="panel progress-panel">
+          <div class="progress-title"><div><span class="section-label">TASK PROGRESS</span><h2 id="phase">等待任务</h2></div><span id="completion">0 / 0 个目标</span></div>
+          <progress id="progress" max="1" value="0" aria-label="任务完成进度"></progress>
+          <div id="steps" class="steps"><span class="empty">尚未提交任务</span></div>
+        </section>
+
+        <section class="panel events-panel">
+          <div class="panel-heading"><div><div class="section-label">FEEDBACK LOG <span>03</span></div><h2>发生了什么</h2></div><span id="run-id" class="run-id">独立任务 · 不自动续跑</span></div>
+          <ol id="events" class="events"><li class="empty">启动后显示任务阶段、恢复选择和核验结果。</li></ol>
+          <div class="exports"><span>每次运行独立留档</span><div><button id="download-trace" disabled>下载执行日志</button><button id="download-result" disabled>下载结果</button><button id="download-profile" disabled>执行端版本</button></div></div>
+        </section>
+      </section>
+    </div>
+    <footer>FEEDBACK AGENT <span>任务执行基线 · 后续扩展学习恢复与执行后果预测</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "map": "Town01",
+  "vehicle": "vehicle.toyota.prius",
+  "spawn_index": 0,
+  "spawn_alignment": "lane_center",
+  "route_length_m": 12.0,
+  "rear_axle_offset_m": -1.3992346194756493,
+  "geometry_source": "CARLA 0.9.15 Prius physics wheel world-centimeter positions projected into actor forward axis; prius-physics.json",
+  "throttle_gain": 0.4,
+  "brake_gain": 0.5,
+  "wall_timeout_s": 120.0,
+  "control": {
+    "dt": 0.1,
+    "wheelbase": 2.819179687514673,
+    "max_steer": 0.6,
+    "steer_rate": 0.5,
+    "max_accel": 0.8,
+    "max_speed": 1.0,
+    "position_tolerance": 0.1,
+    "stop_speed": 0.05,
+    "dwell": 0.5,
+    "timeout": 60.0,
+    "no_progress": 8.0,
+    "horizon": 15,
+    "observation_max_age": 1.0
+  },
+  "controller_settings": {
+    "reference_mode": "arc_length",
+    "acceleration_profile": "target_hold",
+    "heading_weight": 1.0
+  }
+}

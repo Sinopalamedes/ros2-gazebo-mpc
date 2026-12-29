@@ -1,0 +1,16 @@
+{
+  "schema_version": "p2-static-obstacle-cases-0.1",
+  "frame_id": "world",
+  "source": "Known synthetic static test objects on source-map road geometry; not live perception or objects surveyed in Karlsruhe",
+  "cases": {
+    "karlsruhe-road-obstacle": {
+      "description": "0.6m box beside the nominal path: safety footprint conflict, legal in-road detour required",
+      "obstacles": [{"center_xy_m": [3.9871774119309773, 3.5733675266140414], "size_xyz_m": [0.6, 0.6, 1.0]}],
+      "small_car_obstacles": [{"center_xy_m": [2.6579306187, 3.7042910455], "size_xyz_m": [0.6, 0.6, 1.0]}]
+    },
+    "karlsruhe-road-blocked": {
+      "description": "Static cross-road block: no valid local path means no dispatch, not permission to leave road",
+      "obstacles": [{"center_xy_m": [3.533285818457955, 4.23214094849331], "size_xyz_m": [4.0, 4.0, 1.0]}]
+    }
+  }
+}

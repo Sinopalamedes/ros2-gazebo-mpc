@@ -1,0 +1,224 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="vehicle" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="wheelbase" default="1.0"/>
+  <xacro:property name="wheelbase" value="$(arg wheelbase)"/>
+  <xacro:arg name="track" default="0.8"/>
+  <xacro:property name="track" value="$(arg track)"/>
+  <xacro:arg name="wheel_radius" default="0.2"/>
+  <xacro:property name="wheel_radius" value="$(arg wheel_radius)"/>
+  <xacro:arg name="wheel_width" default="0.1"/>
+  <xacro:property name="wheel_width" value="$(arg wheel_width)"/>
+  <xacro:arg name="body_mass" default="10"/>
+  <xacro:property name="body_mass" value="$(arg body_mass)"/>
+  <xacro:arg name="wheel_mass" default="1"/>
+  <xacro:property name="wheel_mass" value="$(arg wheel_mass)"/>
+  <xacro:arg name="knuckle_mass" default="0.1"/>
+  <xacro:property name="knuckle_mass" value="$(arg knuckle_mass)"/>
+  <xacro:arg name="max_steer" default="0.5"/>
+  <xacro:property name="max_steer" value="$(arg max_steer)"/>
+  <xacro:arg name="max_speed" default="1.0"/>
+  <xacro:property name="max_speed" value="$(arg max_speed)"/>
+  <xacro:arg name="max_accel" default="1.0"/>
+  <xacro:property name="max_accel" value="$(arg max_accel)"/>
+  <link name="chassis">
+    <inertial>
+      <origin xyz="${wheelbase/2} 0 ${wheel_radius}" rpy="0 0 0" />
+      <mass value="${body_mass}" />
+      <inertia ixx="0.1" iyy="0.1" izz="0.1" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="${wheelbase/2} 0 ${wheel_radius}" rpy="0 0 0" />
+      <geometry>
+        <box size="${wheelbase+0.4} ${track-0.2} 0.2" />
+      </geometry>
+      <material name="body_blue">
+        <color rgba="0.1 0.4 0.85 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="${wheelbase/2} 0 ${wheel_radius}" rpy="0 0 0" />
+      <geometry>
+        <box size="${wheelbase+0.4} ${track-0.2} 0.2" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_left">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="${wheel_mass}" />
+      <inertia ixx="0.1" iyy="0.1" izz="0.1" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.12 0.12 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_knuckle">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="${knuckle_mass}" />
+      <inertia ixx="0.1" iyy="0.1" izz="0.1" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="front_left">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="${wheel_mass}" />
+      <inertia ixx="0.1" iyy="0.1" izz="0.1" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.12 0.12 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_right">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="${wheel_mass}" />
+      <inertia ixx="0.1" iyy="0.1" izz="0.1" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.12 0.12 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_right_knuckle">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="${knuckle_mass}" />
+      <inertia ixx="0.1" iyy="0.1" izz="0.1" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <link name="front_right">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="${wheel_mass}" />
+      <inertia ixx="0.1" iyy="0.1" izz="0.1" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+      <material name="wheel_dark">
+        <color rgba="0.12 0.12 0.12 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <cylinder radius="${wheel_radius}" length="${wheel_width}" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_wheel" type="continuous">
+    <parent link="chassis" />
+    <child link="rear_left" />
+    <origin xyz="0 ${track/2} 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="20" />
+  </joint>
+  <joint name="front_left_steer" type="revolute">
+    <parent link="chassis" />
+    <child link="front_left_knuckle" />
+    <origin xyz="${wheelbase} ${track/2} 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" velocity="20" lower="-0.65" upper="0.65" />
+  </joint>
+  <joint name="front_left_wheel" type="continuous">
+    <parent link="front_left_knuckle" />
+    <child link="front_left" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="20" />
+  </joint>
+  <joint name="rear_right_wheel" type="continuous">
+    <parent link="chassis" />
+    <child link="rear_right" />
+    <origin xyz="0 ${-track/2} 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="20" />
+  </joint>
+  <joint name="front_right_steer" type="revolute">
+    <parent link="chassis" />
+    <child link="front_right_knuckle" />
+    <origin xyz="${wheelbase} ${-track/2} 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" velocity="20" lower="-0.65" upper="0.65" />
+  </joint>
+  <joint name="front_right_wheel" type="continuous">
+    <parent link="front_right_knuckle" />
+    <child link="front_right" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="20" />
+  </joint>
+  <gazebo>
+    <!-- Actual simulated joint positions; independent of controller predictions. -->
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/vehicle/joint_states</topic>
+      <joint_name>front_left_steer</joint_name>
+      <joint_name>front_right_steer</joint_name>
+      <update_rate>50</update_rate>
+    </plugin>
+    <plugin filename="gz-sim-ackermann-steering-system" name="gz::sim::systems::AckermannSteering">
+      <left_joint>rear_left_wheel</left_joint>
+      <right_joint>rear_right_wheel</right_joint>
+      <left_steering_joint>front_left_steer</left_steering_joint>
+      <right_steering_joint>front_right_steer</right_steering_joint>
+      <wheel_base>${wheelbase}</wheel_base>
+      <wheel_separation>${track}</wheel_separation>
+      <kingpin_width>${track}</kingpin_width>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <steering_limit>${max_steer}</steering_limit>
+      <!-- Gazebo 8.15 applies this bound to BOTH linear and angular velocity.
+           Zero would suppress right turns. Forward-only commands are enforced
+           by vehicle_node and actuator_guard, not by this shared plugin bound. -->
+      <min_velocity>${-max_speed}</min_velocity>
+      <max_velocity>${max_speed}</max_velocity>
+      <min_acceleration>${-max_accel}</min_acceleration>
+      <max_acceleration>${max_accel}</max_acceleration>
+      <topic>/vehicle/actuator/cmd_vel</topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/vehicle/ground_truth</odom_topic>
+      <odom_publish_frequency>20</odom_publish_frequency>
+      <dimensions>3</dimensions>
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>rear_axle</robot_base_frame>
+    </plugin>
+  </gazebo>
+</robot>

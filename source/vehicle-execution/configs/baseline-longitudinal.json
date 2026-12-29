@@ -1,0 +1,14 @@
+{
+  "metric_version": "baseline-longitudinal-v1",
+  "scope": "Python FCS baseline, nominal A/B/C, max_speed=1; development gates set before new runs",
+  "repetitions": 2,
+  "targets": ["A", "B", "C"],
+  "gates": {
+    "cruise_min_samples": 5,
+    "cruise_rms_mps": 0.15,
+    "cruise_max_abs_mps": 0.2,
+    "terminal_abs_error_m": 0.2,
+    "max_overshoot_m": 0.1,
+    "final_speed_mps": 0.05
+  }
+}

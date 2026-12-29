@@ -1,0 +1,15 @@
+{
+  "dt": 0.1,
+  "wheelbase": 1.0,
+  "max_steer": 0.5,
+  "steer_rate": 0.8,
+  "max_accel": 1.0,
+  "max_speed": 1.0,
+  "position_tolerance": 0.2,
+  "stop_speed": 0.05,
+  "dwell": 0.5,
+  "timeout": 60.0,
+  "no_progress": 8.0,
+  "horizon": 15,
+  "observation_max_age": 1.0
+}

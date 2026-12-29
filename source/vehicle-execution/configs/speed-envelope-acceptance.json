@@ -1,0 +1,17 @@
+{
+  "scope":"Frozen development regression: continuous curvature and repeated mirrored S bends; no hidden retries",
+  "cases":[
+    {"name":"smooth_left","kind":"smooth","sign":1,"desired_speed_mps":0.8},
+    {"name":"smooth_right","kind":"smooth","sign":-1,"desired_speed_mps":0.8},
+    {"name":"s_left","kind":"s_bend","sign":1,"desired_speed_mps":0.8},
+    {"name":"s_right","kind":"s_bend","sign":-1,"desired_speed_mps":0.8},
+    {"name":"s_left_repeat","kind":"s_bend","sign":1,"desired_speed_mps":0.8},
+    {"name":"s_right_repeat","kind":"s_bend","sign":-1,"desired_speed_mps":0.8}
+  ],
+  "speed_window_station_m":[2,8],
+  "gates":{
+    "window_min_samples":10,"window_rms_mps":0.15,"window_max_abs_mps":0.2,
+    "nominal_lateral_rms_m":0.06,"nominal_lateral_max_m":0.15,
+    "terminal_abs_error_m":0.2,"max_overshoot_m":0.1,"final_speed_mps":0.05,"round_trip_s":0.08
+  }
+}

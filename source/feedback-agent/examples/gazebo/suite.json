@@ -1,0 +1,86 @@
+{
+  "schema_version": "p2-gazebo-suite-1",
+  "scope": "reviewed generated static ground/barrier, origin start, forward low speed, unconstrained goal yaw; engineering regression gates, not full FPD acceptance",
+  "cases": [
+    {
+      "id": "straight",
+      "goal_xy_m": [
+        8.0,
+        0.0
+      ],
+      "step_size_s": 0.001,
+      "world": "empty",
+      "expected": "completed",
+      "limits": {
+        "tracking_rms_m": 0.05,
+        "tracking_max_m": 0.1,
+        "goal_distance_m": 0.1,
+        "repeat_goal_spread_m": 0.05
+      }
+    },
+    {
+      "id": "left-curve",
+      "goal_xy_m": [
+        8.0,
+        3.0
+      ],
+      "step_size_s": 0.001,
+      "world": "empty",
+      "expected": "completed",
+      "limits": {
+        "tracking_rms_m": 0.05,
+        "tracking_max_m": 0.1,
+        "goal_distance_m": 0.1,
+        "repeat_goal_spread_m": 0.05
+      }
+    },
+    {
+      "id": "right-curve",
+      "goal_xy_m": [
+        8.0,
+        -3.0
+      ],
+      "step_size_s": 0.001,
+      "world": "empty",
+      "expected": "completed",
+      "limits": {
+        "tracking_rms_m": 0.05,
+        "tracking_max_m": 0.1,
+        "goal_distance_m": 0.1,
+        "repeat_goal_spread_m": 0.05
+      }
+    },
+    {
+      "id": "fine-step",
+      "goal_xy_m": [
+        8.0,
+        3.0
+      ],
+      "step_size_s": 0.0005,
+      "world": "empty",
+      "expected": "completed",
+      "limits": {
+        "tracking_rms_m": 0.05,
+        "tracking_max_m": 0.1,
+        "goal_distance_m": 0.1,
+        "repeat_goal_spread_m": 0.05
+      }
+    },
+    {
+      "id": "occupied-goal",
+      "goal_xy_m": [
+        2.5,
+        0.0
+      ],
+      "step_size_s": 0.001,
+      "world": "barrier",
+      "expected": "not_started",
+      "limits": {
+        "tracking_rms_m": 0.05,
+        "tracking_max_m": 0.1,
+        "goal_distance_m": 0.1,
+        "repeat_goal_spread_m": 0.05
+      }
+    }
+  ]
+}

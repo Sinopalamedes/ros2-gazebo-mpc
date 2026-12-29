@@ -1,0 +1,12 @@
+{
+  "profile": "low-speed-control-development-v1",
+  "metric_version": "polyline-segment-v1",
+  "scope": "Development regression gates, not formal vehicle acceptance",
+  "recovery_absolute_scope_m": 0.25,
+  "normal": {"lateral_rms_m": 0.06, "lateral_max_m": 0.15},
+  "recovery": {"lateral_rms_m": 0.11, "lateral_max_m": 0.4, "old_qp_rms_ratio": 0.85},
+  "irregular_qp": {"lateral_rms_m": 0.16, "lateral_max_m": 0.3},
+  "arrival": {"position_m": 0.2, "speed_mps": 0.05, "dwell_s": 0.5},
+  "timing": {"round_trip_s": 0.08},
+  "numerical_tolerance": 0.0005
+}

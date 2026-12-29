@@ -1,0 +1,5 @@
+# WSL Ubuntu 24.04 / ROS Jazzy / Python 3.12 optional QP profile.
+# Use a --system-site-packages virtual environment; base NumPy/SciPy versions are recorded separately.
+osqp==1.1.3
+joblib==1.6.0
+cloudpickle==3.1.2

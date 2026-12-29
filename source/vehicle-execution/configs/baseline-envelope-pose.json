@@ -1,0 +1,9 @@
+{
+  "reference_mode": "arc_length",
+  "curve_heading_budget_rad": 0.1,
+  "steering_response_s": 1.01,
+  "acceleration_profile": "target_hold",
+  "steering_prediction": "first_order",
+  "curve_speed_profile": "braking_envelope",
+  "heading_weight": 1.0
+}

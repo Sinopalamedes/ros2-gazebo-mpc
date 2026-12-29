@@ -1,0 +1,90 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: world
+    Background Color: 30; 40; 45
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid 1m
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 100
+      Reference Frame: rear_axle
+    - Class: rviz_default_plugins/Path
+      Name: Planned path - blue
+      Enabled: true
+      Topic:
+        Value: /vehicle/reference_path
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+      Color: 60; 140; 255
+      Line Style: Billboards
+      Line Width: 0.10
+    - Class: rviz_default_plugins/Path
+      Name: Measured path - green
+      Enabled: true
+      Topic:
+        Value: /vehicle/actual_path
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+      Color: 50; 240; 130
+      Line Style: Billboards
+      Line Width: 0.04
+    - Class: rviz_default_plugins/Odometry
+      Name: Measured rear axle
+      Enabled: true
+      Topic:
+        Value: /vehicle/ground_truth
+        Reliability Policy: Reliable
+        Depth: 5
+      Keep: 1
+      Shape: Arrow
+    - Class: rviz_default_plugins/Marker
+      Name: Vehicle body
+      Enabled: true
+      Marker Topic:
+        Value: /vehicle/body_marker
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+    - Class: rviz_default_plugins/Marker
+      Name: Goal
+      Enabled: true
+      Marker Topic:
+        Value: /vehicle/goal_marker
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+    - Class: rviz_default_plugins/Marker
+      Name: Tracking deviation - red
+      Enabled: true
+      Marker Topic:
+        Value: /vehicle/tracking_error
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+    - Class: rviz_default_plugins/Marker
+      Name: Feedback status and error
+      Enabled: true
+      Marker Topic:
+        Value: /vehicle/status_marker
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Target Frame: rear_axle
+      Scale: 15
+      Angle: 0
+      X: 0
+      Y: 0
+Window Geometry:
+  Width: 900
+  Height: 760

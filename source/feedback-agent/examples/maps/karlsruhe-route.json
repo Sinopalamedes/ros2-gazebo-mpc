@@ -1,0 +1,13 @@
+{
+  "start": [
+    -632.3185304088736,
+    169.5909110611634,
+    1.1470023631438975
+  ],
+  "goal": [
+    -614.3455025413148,
+    174.03395845280704
+  ],
+  "description": "Karlsruhe lanelet-45028 interior to lanelet-45118 end; map_local meters",
+  "scope": "offline preview only"
+}

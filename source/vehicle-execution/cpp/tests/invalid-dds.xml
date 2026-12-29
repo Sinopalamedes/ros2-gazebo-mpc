@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <participant profile_name="invalid" is_default_profile="true">
+    <rtps><builtin><metatrafficMulticastLocatorList/></builtin></rtps>
+  </participant>
+</profiles>

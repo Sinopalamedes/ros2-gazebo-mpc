@@ -1,0 +1,9 @@
+{
+  "url": "https://raw.githubusercontent.com/fzi-forschungszentrum-informatik/Lanelet2/master/lanelet2_maps/res/mapping_example.osm",
+  "retrieved_at": "2026-10-28T17:19:11.853789+00:00",
+  "sha256": "11561c763ed50322185139ec2dd041d6da72e1bd4e5fc3bb66f6b340d92c088f",
+  "bytes": 594826,
+  "attribution": "FZI Research Center for Information Technology / Lanelet2 contributors",
+  "license_url": "https://github.com/fzi-forschungszentrum-informatik/Lanelet2/blob/master/LICENSE",
+  "scope": "Lanelet2 official Karlsruhe mapping example; route preview, unverified driving semantics"
+}

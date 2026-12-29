@@ -1,0 +1,7 @@
+{
+  "start": [-632.3185304088736, 169.5909110611634, 1.1470023631438975],
+  "goal": [-617.2749656221257, 174.68067791143324],
+  "source_query": "karlsruhe-route.json",
+  "goal_selection": "3m upstream along source directed route from preview endpoint; checked for full-vehicle corridor feasibility",
+  "scope": "same-source road execution development scenario; not current city traffic or full traffic-rule map"
+}

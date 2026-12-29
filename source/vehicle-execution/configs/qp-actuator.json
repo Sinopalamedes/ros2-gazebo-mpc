@@ -1,0 +1,4 @@
+{
+  "steering_time_constant_s": 1.01,
+  "prediction_horizon": 25
+}
